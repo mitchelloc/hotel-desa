@@ -1,0 +1,81 @@
+/* Variabel untuk ukuran, biar gampang diubah */
+:root {
+    --sidebar-width: 260px;
+    --topbar-height: 56px;
+    /* Tinggi default navbar Bootstrap */
+}
+
+body {
+    background-color: #f8f9fa;
+    /* Mencegah "pantulan" horizontal saat transisi */
+    overflow-x: hidden;
+}
+
+/* * Styling Top-Bar (Navbar Atas)
+*/
+.topbar {
+    height: var(--topbar-height);
+    /* Selalu di atas */
+    z-index: 1000;
+}
+
+/* * Styling Sidebar (Menu Kiri)
+*/
+.sidebar {
+    position: fixed;
+    top: var(--topbar-height);
+    /* Di BAWAH topbar */
+    left: 0;
+    bottom: 0;
+    width: var(--sidebar-width);
+    background-color: #212529;
+    /* Warna bg-dark */
+    padding: 1rem;
+    overflow-y: auto;
+    /* Scroll jika menu panjang */
+    /* Transisi untuk efek slide */
+    transition: margin-left 0.3s ease-in-out;
+    z-index: 999;
+}
+
+.sidebar .nav-link {
+    color: #adb5bd;
+    padding: 10px 15px;
+    font-size: 1rem;
+}
+
+.sidebar .nav-link:hover,
+.sidebar .nav-link.active {
+    background-color: #495057;
+    color: #ffffff;
+}
+
+.sidebar .nav-link .bi {
+    margin-right: 10px;
+}
+
+/* * Styling Konten Utama 
+*/
+.main-content {
+    /* Beri jarak kiri seukuran sidebar */
+    margin-left: var(--sidebar-width);
+    /* Beri jarak atas seukuran topbar */
+    margin-top: var(--topbar-height);
+    padding: 1.5rem;
+    /* Transisi untuk efek geser */
+    transition: margin-left 0.3s ease-in-out;
+}
+
+/* * === KONDISI SAAT SIDEBAR TERTUTUP (TOGGLED) ===
+*/
+
+/* Saat <body> punya kelas .sidebar-toggled */
+body.sidebar-toggled .sidebar {
+    /* Sembunyikan sidebar ke kiri */
+    margin-left: calc(-1 * var(--sidebar-width));
+}
+
+body.sidebar-toggled .main-content {
+    /* Lebarkan konten penuhi layar */
+    margin-left: 0;
+}
